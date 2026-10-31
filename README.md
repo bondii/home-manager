@@ -43,6 +43,25 @@ harness, never the complete activation script against a live home.
 - `pontus` / `pontus@arch-desktop` — full graphical environment.
 - `pontus@ssh-minimal` — headless/SSH‑friendly.
 
+## Caffeine
+
+The graphical profile installs `caffeine` to pause automatic locking and
+suspend, e.g. while watching a film:
+
+```sh
+caffeine         # toggle; also bound to Alt+Shift+x in i3
+caffeine on
+caffeine off
+caffeine status
+```
+
+While on it disables the xautolock timer, X screen blanking/DPMS and holds a
+logind `idle` inhibitor (logind's `IdleAction=suspend` is otherwise 90 min).
+It runs as the transient user unit `caffeine.service`, so ending it (off,
+logout) restores everything. Manual lock (Alt+x), closing the lid and manual
+suspend still work. The tool uses Arch's `/usr/bin/systemd-run` and
+`systemd-inhibit`.
+
 ## Feature flags
 All flags default to **false** in `modules/core/options.nix`:
 - `gui`, `dev`, `nixvim`, `fonts`, `stylix`, `vscode`, `laptop`.

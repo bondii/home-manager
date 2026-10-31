@@ -16,6 +16,7 @@ let
     '';
 
   lockPixel = import ../../lib/lockPixel.nix { inherit pkgs; };
+  caffeine = import ../../lib/caffeine.nix { inherit pkgs; };
 
   emojiPicker = pkgs.writeShellScriptBin "emoji-picker" ''
     set -euo pipefail
@@ -105,6 +106,7 @@ in
         spotify
         imagemagick
         lockPixel
+        caffeine
         emojiPicker
 
         xterm
