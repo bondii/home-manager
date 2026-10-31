@@ -105,6 +105,7 @@ in
     vdiff = "nvim -d";
   }
   // lib.optionalAttrs cfg.gui {
+    hs = "headset";
     xclip = "${pkgs.xclip}/bin/xclip -selection clipboard";
   };
 }

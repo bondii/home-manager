@@ -43,6 +43,33 @@ harness, never the complete activation script against a live home.
 - `pontus` / `pontus@arch-desktop` — full graphical environment.
 - `pontus@ssh-minimal` — headless/SSH‑friendly.
 
+## Bluetooth headset profiles
+
+The graphical profile installs `headset` for manual Bluetooth audio switching:
+
+```sh
+headset call    # HSP/HFP mSBC; run before joining Teams
+headset music   # A2DP LDAC on the Sony WH-1000XM5
+headset status  # Current profile; also the default with no argument
+```
+
+Zsh also provides the `hs` alias: `hs call`, `hs music`, and `hs status`.
+
+Connect the headset before running the command. If multiple Bluetooth audio
+cards are connected, prefix the command with
+`HEADSET_CARD=bluez_card.AC_80_0A_37_34_1C` to select one.
+The tool uses Arch's `/usr/bin/pactl` and only changes the audio profile; it does
+not reset Bluetooth or audio services. Manual switching avoids the failing
+automatic LDAC-to-call transition observed on the Arch laptop. Keep WirePlumber
+auto-switching disabled with:
+
+```sh
+wpctl settings --save bluetooth.autoswitch-to-headset-profile false
+```
+
+This setting is saved by WirePlumber separately from Home Manager. Replace
+`false` with `true` to re-enable automatic switching.
+
 ## Caffeine
 
 The graphical profile installs `caffeine` to pause automatic locking and

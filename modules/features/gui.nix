@@ -16,6 +16,7 @@ let
     '';
 
   lockPixel = import ../../lib/lockPixel.nix { inherit pkgs; };
+  headset = import ../../lib/headset.nix { inherit pkgs; };
   caffeine = import ../../lib/caffeine.nix { inherit pkgs; };
 
   emojiPicker = pkgs.writeShellScriptBin "emoji-picker" ''
@@ -106,6 +107,7 @@ in
         spotify
         imagemagick
         lockPixel
+        headset
         caffeine
         emojiPicker
 

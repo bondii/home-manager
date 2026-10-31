@@ -68,12 +68,15 @@ assert on.programs.nixvim.enable && on.programs.zsh.shellAliases ? nv;
 assert lib.all (value: value) (builtins.attrValues desktop.pontus.features);
 assert ssh.pontus.features.dev && ssh.programs.nixvim.enable && !ssh.pontus.features.gui;
 assert builtins.elem "worktrunk" (names desktop) && builtins.elem "worktrunk" (names ssh);
-assert builtins.elem "caffeine" (names desktop);
+assert builtins.elem "headset" (names desktop) && builtins.elem "caffeine" (names desktop);
+assert desktop.programs.zsh.shellAliases.hs == "headset";
+assert !(ssh.programs.zsh.shellAliases ? hs) && !(empty.programs.zsh.shellAliases ? hs);
 assert
   !(builtins.elem "worktrunk" (names empty)) && !(empty.xdg.configFile ? "worktrunk/config.toml");
 assert absent ssh [
   "spotify"
   "pavucontrol"
+  "headset"
   "caffeine"
   "google-chrome"
   "pgadmin4-wrapped"
