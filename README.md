@@ -11,7 +11,7 @@ Modular Home Manager configurations packaged as a Nix flake. It builds per‑use
 - `modules/` — Reusable modules:
   - `core/` options and cross‑cutting base config (enables HM, XDG, formatting tools).
   - `features/` opt‑in slices gated by `pontus.features.*` (e.g. `dev`, `gui`, `stylix`).
-  - `programs/` tool integrations (git, zsh, ssh, nvim, vscode).
+  - `programs/` tool integrations (git, zsh, ssh, nvim).
 - `hosts/` — Explicit presets, Arch monitor profiles, and a shared work profile containing manually started Cloud SQL proxy services.
 - `modules/programs/nvim/` — Neovim settings, keymaps, plugin, LSP, formatting, and runtime fragments, composed without reordering lists or Lua.
 - `tests/` — Feature-boundary assertions and isolated activation, locking, and helper checks.
@@ -91,13 +91,13 @@ suspend still work. The tool uses Arch's `/usr/bin/systemd-run` and
 
 ## Feature flags
 All flags default to **false** in `modules/core/options.nix`:
-- `gui`, `dev`, `nixvim`, `fonts`, `stylix`, `vscode`, `laptop`.
+- `gui`, `dev`, `nixvim`, `fonts`, `stylix`, `laptop`.
 
-Both existing presets set every flag explicitly. The desktop enables all seven;
+Both existing presets set every flag explicitly. The desktop enables all six;
 SSH enables `dev`, `nixvim`, and `stylix`. GUI development applications require
 both `gui` and `dev`. Laptop display services require `gui` and `laptop`, while
 its CLI security-key tools require only `laptop`. Disabling `nixvim` also disables
-dependent editor aliases, picker helpers, and VS Code/Cursor integration.
+dependent editor aliases, and picker helpers.
 
 Module overrides read and set `config.pontus.features`. For example:
 

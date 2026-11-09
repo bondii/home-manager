@@ -42,7 +42,6 @@ let
     ./../modules/features/dev.nix
     ./../modules/features/gui.nix
     ./../modules/programs/firefox.nix
-    ./../modules/programs/vscode.nix
     ./../modules/features/stylix.nix
     stylix.homeModules.stylix
     nixvim.homeModules.nixvim

@@ -34,13 +34,6 @@ let
       extraModules = [ { pontus.features.nixvim = false; } ];
     }).config;
   laptop = (mk { features.laptop = true; }).config;
-  editorOff =
-    (mk {
-      features = {
-        gui = true;
-        vscode = true;
-      };
-    }).config;
   desktop = hostConfigs."pontus@arch-desktop".config;
   ssh = hostConfigs."pontus@ssh-minimal".config;
   names = c: map lib.getName c.home.packages;
@@ -62,7 +55,7 @@ let
     ];
 in
 assert lib.all (value: !value) (builtins.attrValues empty.pontus.features);
-assert builtins.length (builtins.attrNames empty.pontus.features) == 7;
+assert builtins.length (builtins.attrNames empty.pontus.features) == 6;
 assert noEditor empty && noEditor off;
 assert on.programs.nixvim.enable && on.programs.zsh.shellAliases ? nv;
 assert lib.all (value: value) (builtins.attrValues desktop.pontus.features);
@@ -92,14 +85,6 @@ assert
   && !ssh.stylix.targets.fontconfig.enable;
 assert !laptop.programs.autorandr.enable && !(laptop.systemd.user.services ? xplugd);
 assert builtins.elem "yubikey-manager" (names laptop) && builtins.elem "libfido2" (names laptop);
-assert editorOff.programs.vscode.enable;
-assert editorOff.programs.vscode.profiles.default.extensions == [ ];
-assert !(editorOff.programs.vscode.profiles.default.userSettings ? "vscode-neovim.useCtrlKeys");
-assert
-  !(
-    builtins.fromJSON editorOff.xdg.configFile."Cursor/User/settings.json".text
-      ? "vscode-neovim.useCtrlKeys"
-  );
 assert
   desktop.systemd.user.services.cloud-sql-proxy-dev == ssh.systemd.user.services.cloud-sql-proxy-dev;
 assert

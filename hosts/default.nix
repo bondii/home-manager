@@ -23,7 +23,6 @@ let
       nixvim = true;
       laptop = true;
       fonts = true;
-      vscode = true;
     };
   };
 
@@ -38,7 +37,6 @@ let
       nixvim = true;
       laptop = false;
       fonts = false;
-      vscode = false;
     };
   };
 in

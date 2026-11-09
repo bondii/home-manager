@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-This flake centralizes Home Manager configs. `flake.nix` exposes `homeConfigurations`, while `lib/mkHome.nix` merges base modules with feature flags (`gui`, `dev`, `nixvim`, `fonts`, `stylix`, `vscode`, `laptop`). Host presets live in `hosts/`; keep host-specific overrides there or in a new attrset. Shared logic belongs in `modules/core/`, optional toggles in `modules/features/`, and tool-specific plumbing in `modules/programs/` (git, zsh, nvim, etc.). Place new reusable modules in the matching folder and register them in `lib/mkHome.nix` when they should be part of the default stack.
+This flake centralizes Home Manager configs. `flake.nix` exposes `homeConfigurations`, while `lib/mkHome.nix` merges base modules with feature flags (`gui`, `dev`, `nixvim`, `fonts`, `stylix`, `laptop`). Host presets live in `hosts/`; keep host-specific overrides there or in a new attrset. Shared logic belongs in `modules/core/`, optional toggles in `modules/features/`, and tool-specific plumbing in `modules/programs/` (git, zsh, nvim, etc.). Place new reusable modules in the matching folder and register them in `lib/mkHome.nix` when they should be part of the default stack.
 
 ## Build, Test, and Development Commands
 - `nix flake show` — inventory of standard outputs; use `nix eval .#homeConfigurations --apply builtins.attrNames` for profile names.

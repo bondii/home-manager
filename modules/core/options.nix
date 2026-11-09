@@ -22,7 +22,6 @@ in
       nixvim = mkEnableOption "NixVim configuration";
       laptop = mkEnableOption "laptop specific configuration";
       fonts = mkEnableOption "additional font packages";
-      vscode = mkEnableOption "VS Code / Cursor configuration";
     };
   };
 
