@@ -8,8 +8,21 @@ let
   cfg = config.pontus.features;
   autorandrHotplug = pkgs.writeShellApplication {
     name = "autorandr-hotplug";
-    runtimeInputs = [ pkgs.autorandr ];
-    text = "autorandr --change";
+    runtimeInputs = [
+      pkgs.autorandr
+      pkgs.gawk
+      pkgs.xrandr
+    ];
+    # A Thunderbolt monitor may drop HPD for ~3 s right after its first
+    # modeset. The rebuilt DP tunnel only seems to come up if the output is
+    # off by then, so stop driving disconnected outputs before matching.
+    text = ''
+      xrandr | awk '/ disconnected [0-9]+x[0-9]+\+/ { print $1 }' |
+        while read -r output; do
+          xrandr --output "$output" --off
+        done
+      autorandr --change
+    '';
   };
 in
 lib.mkIf cfg.laptop (
