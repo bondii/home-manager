@@ -26,6 +26,20 @@ lib.mkIf cfg.dev {
       fi
     done
     """
+
+    # Claude Code keys chat history on the working directory. Point each new
+    # worktree's history at the main checkout's, so /resume there lists both.
+    # Pre-start so the link exists before a --execute'd claude session begins.
+    claude-history = """
+    enc() { printf '%s' "$1" | sed 's/[^A-Za-z0-9]/-/g'; }
+    projects="$HOME/.claude/projects"
+    main="$projects/$(enc "{{ primary_worktree_path }}")"
+    wt="$projects/$(enc "{{ worktree_path }}")"
+    if [ ! -e "$wt" ] && [ ! -L "$wt" ]; then
+      mkdir -p "$main"
+      ln -s "$main" "$wt"
+    fi
+    """
   '';
 
   programs.zsh.initContent = ''
