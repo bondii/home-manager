@@ -40,6 +40,7 @@ in
       ''
         python ${./test_helpers.py} ${helper "sf"}/bin/sf ${helper "sg"}/bin/sg ${helper "sfg"}/bin/sfg ${helper "opac-wt"}/bin/opac-wt
         python ${./test_zsh_helpers.py} ${zshInit}
+        python ${./test_nix_guard.py} ${helper "nix"}/bin/nix
         touch "$out"
       '';
   features =

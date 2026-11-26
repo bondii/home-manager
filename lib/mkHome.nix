@@ -33,6 +33,7 @@ let
     ./../modules/core/options.nix
     ./../modules/core/base.nix
     ./../modules/programs/git.nix
+    ./../modules/programs/nix.nix
     ./../modules/programs/zsh.nix
     ./../modules/programs/ssh.nix
     ./../modules/programs/fzf.nix

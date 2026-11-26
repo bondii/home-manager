@@ -89,6 +89,17 @@ logout) restores everything. Manual lock (Alt+x), closing the lid and manual
 suspend still work. The tool uses Arch's `/usr/bin/systemd-run` and
 `systemd-inhibit`.
 
+## Nix `path:` guard
+
+`modules/programs/nix.nix` installs `lib/nix-guard.sh` as `nix`, ahead of the
+system nix on `PATH`. It refuses a `path:` flake reference that points into a
+git work tree (`nix flake check path:.`), because that copies the whole
+directory into the world-readable `/nix/store`, including `.git` and gitignored
+files such as `.env`. Use `.` instead; `git add -N <file>` makes a new file
+visible to it. `NIX_ALLOW_PATH_FLAKE=1` runs the command anyway, and
+`/usr/bin/nix` bypasses the guard. It does not cover `builtins.getFlake`,
+`path:` inputs inside a `flake.nix`, or a plain directory outside git.
+
 ## Feature flags
 All flags default to **false** in `modules/core/options.nix`:
 - `gui`, `dev`, `nixvim`, `fonts`, `stylix`, `laptop`.
