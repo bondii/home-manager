@@ -9,7 +9,9 @@ let
 
   postgresqlMajor = lib.versions.major pkgs.postgresql.version;
   homeDir = config.home.homeDirectory;
-  pgadminPackage = pkgs.pgadmin4-desktopmode;
+  # pgAdmin 9.14's reverse-engineered SQL tests fail against PostgreSQL
+  # 17.12, which emits pg_attver attoptions. Drop when nixpkgs fixes it.
+  pgadminPackage = pkgs.pgadmin4-desktopmode.overridePythonAttrs { doCheck = false; };
   # Ensure pgAdmin sees ~/.pgadmin/config_local.py.
   pgadminWrapped = pkgs.symlinkJoin {
     name = "pgadmin4-wrapped";
