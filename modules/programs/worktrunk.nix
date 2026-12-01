@@ -13,15 +13,19 @@ lib.mkIf cfg.dev {
   home.packages = [ worktrunk ];
 
   # Worktrees live under ~/opac/wt/<repo>/<branch>. New worktrees get the
-  # developer's own .env and .envrc.local from the main checkout; the committed
-  # .envrc arrives with the checkout and direnv trusts ~/opac already.
+  # developer's own env files from the main checkout: .env and .envrc.local,
+  # .envrc where a repo ignores it rather than commits it, and the browser
+  # test accounts (VesselCare-webapp's .env.browser and .env.browser.prod).
+  # Only gitignored files are copied, so a committed .envrc is never dropped
+  # into an older branch as an untracked file. direnv trusts ~/opac already.
   xdg.configFile."worktrunk/config.toml".text = ''
     worktree-path = "${config.home.homeDirectory}/opac/wt/{{ repo }}/{{ branch | sanitize }}"
 
     [pre-start]
     local-env = """
-    for f in .env .envrc.local; do
-      if [ -f "{{ primary_worktree_path }}/$f" ]; then
+    for f in .env .envrc .envrc.local .env.browser .env.browser.prod; do
+      if [ -f "{{ primary_worktree_path }}/$f" ] &&
+        git -C "{{ primary_worktree_path }}" check-ignore -q "$f"; then
         cp -n "{{ primary_worktree_path }}/$f" "$f"
       fi
     done
