@@ -85,9 +85,30 @@ caffeine status
 While on it disables the xautolock timer, X screen blanking/DPMS and holds a
 logind `idle` inhibitor (logind's `IdleAction=suspend` is otherwise 90 min).
 It runs as the transient user unit `caffeine.service`, so ending it (off,
-logout) restores everything. Manual lock (Alt+x), closing the lid and manual
+logout) restores the configured timers. Manual lock (Alt+x), closing the lid and manual
 suspend still work. The tool uses Arch's `/usr/bin/systemd-run` and
 `systemd-inhibit`.
+
+## Screen idle timers
+
+The graphical profile turns off the display after 10 minutes of inactivity and
+locks after 15 minutes. Input during the five-minute grace period wakes the
+display without a password and resets the idle timers. Manual locking and
+suspend still lock immediately.
+
+`lib/idleScreen.nix` supplies the display and lock deadlines. Its `xss-lock`
+notifier powers off the display only after the screen saver activates, then
+checks X's idle time before forcing locking. Automatic DPMS timeouts are
+disabled because they can otherwise cause immediate locking. The independent
+15-minute `xautolock` timer remains as a fallback through the same `xss-lock`
+process. Caffeine cancels any pending notifier without signalling the locker.
+An unreadable idle clock requests immediate locking rather than silently
+disabling it; unavailable DPMS does not prevent the lock deadline.
+
+The login session's idle hint is set when locking starts. The host's separate
+90-minute logind idle-suspend delay may therefore expire around 105 minutes
+after the last input; this configuration does not change the host's logind
+settings.
 
 ## Nix `path:` guard
 
@@ -157,6 +178,10 @@ After choosing to switch the desktop profile, manually verify:
    accept the correct password, and reject an incorrect password. Check that
    suspend locks before sleep and resumes to the locker. Also check that an
    unavailable screenshot tool falls back to solid black before suspend.
+   For idle timing, check that the display powers off after 10 minutes, input
+   before 15 minutes wakes it without authentication, and continued inactivity
+   locks after 15 minutes. Check caffeine both before blanking and during the
+   grace period, then confirm normal timers return when it is turned off.
 3. Monitor hotplug selects the expected autorandr profile, and Neovim keymaps,
    completion, formatting, and project tools retain their behavior.
 

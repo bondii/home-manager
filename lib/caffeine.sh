@@ -22,7 +22,7 @@ is_on() {
 }
 
 restore() {
-  xset s default +dpms
+  idle-screen configure
   xautolock -enable || true
 }
 
@@ -30,10 +30,11 @@ restore() {
 # (off, logout, crash) also restores the X settings.
 hold() {
   local inhibitor
-  xautolock -disable || true
-  xset s off -dpms
   trap restore EXIT
   trap exit TERM INT
+  xautolock -disable || true
+  xset s off -dpms
+  idle-screen cancel
   "$CAFFEINE_SYSTEMD_INHIBIT" --what=idle --mode=block --who=caffeine \
     --why="Caffeine is on" sleep infinity &
   inhibitor=$!

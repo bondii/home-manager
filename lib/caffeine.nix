@@ -3,6 +3,7 @@
   systemctl ? "/usr/bin/systemctl",
   systemdRun ? "/usr/bin/systemd-run",
   systemdInhibit ? "/usr/bin/systemd-inhibit",
+  idleScreen ? import ./idleScreen.nix { inherit pkgs; },
 }:
 
 pkgs.writeShellApplication {
@@ -12,6 +13,7 @@ pkgs.writeShellApplication {
     pkgs.libnotify
     pkgs.xautolock
     pkgs.xset
+    idleScreen
   ];
   text = ''
     export CAFFEINE_SYSTEMCTL=${pkgs.lib.escapeShellArg systemctl}

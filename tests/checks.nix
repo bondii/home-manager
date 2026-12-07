@@ -71,8 +71,8 @@ in
         cp -r ${source} source
         chmod -R u+w source
         cd source
-        shellcheck lib/lock-pixel.sh
-        python -W error::ResourceWarning -m unittest -v tests/test_lock.py
+        shellcheck lib/lock-pixel.sh lib/caffeine.sh
+        python -W error::ResourceWarning -m unittest -v tests/test_lock.py tests/test_idle.py tests/test_caffeine.py
         touch "$out"
       '';
   formatting = pkgs.runCommand "check-formatting" { nativeBuildInputs = [ pkgs.nixfmt ]; } ''

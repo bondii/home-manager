@@ -17,7 +17,8 @@ let
 
   lockPixel = import ../../lib/lockPixel.nix { inherit pkgs; };
   headset = import ../../lib/headset.nix { inherit pkgs; };
-  caffeine = import ../../lib/caffeine.nix { inherit pkgs; };
+  idleScreen = import ../../lib/idleScreen.nix { inherit pkgs; };
+  caffeine = import ../../lib/caffeine.nix { inherit pkgs idleScreen; };
 
   emojiPicker = pkgs.writeShellScriptBin "emoji-picker" ''
     set -euo pipefail
@@ -232,11 +233,12 @@ in
       screen-locker = {
         enable = true;
         lockCmd = config.pontus.gui.lockCommand;
-        # Disable automatic idle locking; keep manual and suspend locking
-        # xautolock.enable = false;
-        # inactiveInterval = 0;
-        inactiveInterval = 10;
-        xss-lock.extraOptions = [ "--transfer-sleep-lock" ];
+        # xautolock is a fallback through loginctl; xss-lock deduplicates requests.
+        inactiveInterval = 15;
+        xss-lock.extraOptions = [
+          "--transfer-sleep-lock"
+          "--notifier '${idleScreen}/bin/idle-screen notify'"
+        ];
       };
       redshift = {
         enable = true;
@@ -257,6 +259,7 @@ in
         PartOf = [ "graphical-session.target" ];
       };
       Service = {
+        ExecStartPre = "${idleScreen}/bin/idle-screen configure";
         Environment = [
           "DISPLAY=:0"
           "XAUTHORITY=%h/.Xauthority"
