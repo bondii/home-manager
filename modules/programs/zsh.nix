@@ -54,6 +54,12 @@ in
           "$(printf '{"type":"http","url":"%s","headers":{"Authorization":"Bearer %s","x-goog-user-project":"ship2shore-dev"}}' "$url" "$token")"
       }
     ''
+    + lib.optionalString cfg.dev ''
+
+      # Azure DevOps PAT lives in the keyring, never in the Nix store.
+      # Store: secret-tool store --label='Azure DevOps PAT' service azure-devops key AZURE_DEVOPS_EXT_PAT
+      export AZURE_DEVOPS_EXT_PAT="$(secret-tool lookup service azure-devops key AZURE_DEVOPS_EXT_PAT 2>/dev/null)"
+    ''
     + lib.optionalString cfg.nixvim ''
       nva() {
         local -a files=()
