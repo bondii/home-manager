@@ -2,7 +2,7 @@
   pkgs,
   blankAfter ? 600,
   lockAfter ? 900,
-  systemctl ? "/usr/bin/systemctl",
+  systemctl ? "${pkgs.systemd}/bin/systemctl",
 }:
 
 assert blankAfter > 0 && lockAfter > blankAfter;

@@ -1,6 +1,6 @@
 {
   pkgs,
-  pactl ? "/usr/bin/pactl",
+  pactl ? "${pkgs.pulseaudio}/bin/pactl",
 }:
 
 pkgs.writeShellApplication {

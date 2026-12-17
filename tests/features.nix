@@ -1,7 +1,9 @@
 {
   lib,
   mkHome,
-  hostConfigs,
+  desktop,
+  system,
+  ssh,
 }:
 let
   mk =
@@ -34,8 +36,7 @@ let
       extraModules = [ { pontus.features.nixvim = false; } ];
     }).config;
   laptop = (mk { features.laptop = true; }).config;
-  desktop = hostConfigs."pontus@arch-desktop".config;
-  ssh = hostConfigs."pontus@ssh-minimal".config;
+  guiOnly = (mk { features.gui = true; }).config;
   names = c: map lib.getName c.home.packages;
   contains =
     needle: value:
@@ -96,8 +97,38 @@ assert
   desktop.systemd.user.services.cloud-sql-proxy-prod
   == ssh.systemd.user.services.cloud-sql-proxy-prod;
 assert !((desktop.systemd.user.services.cloud-sql-proxy-prod.Install or { }) ? WantedBy);
-assert desktop.targets.genericLinux.nixGL.defaultWrapper == "mesa";
-assert desktop.programs.rofi.terminal == "kitty";
+assert absent guiOnly [
+  "google-chrome"
+  "pgadmin4-wrapped"
+  "mqtt-explorer"
+  "rustdesk"
+];
+assert lib.all (name: builtins.elem name (names desktop)) [
+  "kitty-gl"
+  "picom-gl"
+  "imv-gl"
+];
+assert contains "--address 127.0.0.1 --port 1234"
+  desktop.systemd.user.services.cloud-sql-proxy-dev.Service.ExecStart;
+assert contains "--address 127.0.0.1 --port 4321"
+  desktop.systemd.user.services.cloud-sql-proxy-prod.Service.ExecStart;
+assert !((desktop.systemd.user.services.cloud-sql-proxy-dev.Install or { }) ? WantedBy);
+assert contains "caffeine toggle"
+  desktop.xsession.windowManager.i3.config.keybindings."Mod1+Shift+x";
+assert lib.all (v: builtins.elem v desktop.xsession.importedVariables) [
+  "DISPLAY"
+  "XAUTHORITY"
+];
+assert desktop.systemd.user.services.xss-lock.Service.Environment == [ ];
+assert builtins.elem "XDG_SESSION_ID" system.services.xserver.displayManager.importedVariables;
+assert desktop.home.profileDirectory == "/etc/profiles/per-user/pontus";
+assert desktop.home.sessionVariables.SUDO_EDITOR == "${desktop.home.profileDirectory}/bin/nvim";
+assert desktop.programs.autorandr.enable && desktop.systemd.user.services ? xplugd;
+assert desktop.services.ssh-agent.enable && !system.programs.ssh.startAgent;
+assert !desktop.services.gnome-keyring.enable && !desktop.xdg.portal.enable;
+assert desktop.home.stateVersion == "25.05" && ssh.home.stateVersion == "25.05";
+assert import ./system.nix { inherit lib system; };
+assert desktop.programs.rofi.settings.terminal == "kitty";
 assert desktop.xsession.windowManager.i3.config.terminal == "kitty";
 assert contains "${desktop.services.picom.package}/bin/picom"
   desktop.systemd.user.services.picom.Service.ExecStart;

@@ -93,12 +93,12 @@ lib.mkIf enableI3 {
         startup = [
           {
             command = "nm-applet";
-            always = true;
+            always = false;
             notification = false;
           }
           {
             command = "blueman-applet";
-            always = true;
+            always = false;
             notification = false;
           }
           {
@@ -107,13 +107,8 @@ lib.mkIf enableI3 {
             notification = false;
           }
           {
-            command = "feh --no-fehbg --bg-fill $HOME/pictures/wallpapers/default.jpg";
+            command = ''feh --no-fehbg --bg-fill "$HOME/pictures/wallpapers/default.jpg" || ${pkgs.xsetroot}/bin/xsetroot -solid '#20232d' '';
             always = true;
-          }
-          {
-            command = "setxkbmap -layout us,se -option grp:caps_toggle";
-            always = true;
-            notification = false;
           }
           {
             command = ''i3-msg 'workspace "9"; rename workspace to ""; workspace "1"'';
@@ -125,13 +120,26 @@ lib.mkIf enableI3 {
           }
         ];
 
+        modes.resize = {
+          h = "resize shrink width 5 px or 5 ppt";
+          j = "resize shrink height 5 px or 5 ppt";
+          k = "resize grow height 5 px or 5 ppt";
+          l = "resize grow width 5 px or 5 ppt";
+          Left = "resize shrink width 1 px or 1 ppt";
+          Down = "resize shrink height 1 px or 1 ppt";
+          Up = "resize grow height 1 px or 1 ppt";
+          Right = "resize grow width 1 px or 1 ppt";
+          Return = "mode default";
+          Escape = "mode default";
+          "Mod1+r" = "mode default";
+        };
+
         workspaceAutoBackAndForth = true;
 
         gaps = {
           inner = 10;
           outer = -11;
           smartGaps = true;
-          smartBorders = "on";
         };
 
         assigns = {
@@ -249,22 +257,6 @@ lib.mkIf enableI3 {
         default_border pixel 2
         default_floating_border normal
         tiling_drag modifier
-
-        mode "resize" {
-            bindsym h resize shrink width 5 px or 5 ppt
-            bindsym j resize shrink height 5 px or 5 ppt
-            bindsym k resize grow height 5 px or 5 ppt
-            bindsym l resize grow width 5 px or 5 ppt
-
-            bindsym Left  resize shrink width 1 px or 1 ppt
-            bindsym Down  resize shrink height 1 px or 1 ppt
-            bindsym Up    resize grow height 1 px or 1 ppt
-            bindsym Right resize grow width 1 px or 1 ppt
-
-            bindsym Return mode "default"
-            bindsym Escape mode "default"
-            bindsym Mod1+r mode "default"
-        }
       '';
     };
   };

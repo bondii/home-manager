@@ -1,6 +1,6 @@
 {
   pkgs,
-  locker ? "/usr/bin/i3lock",
+  locker ? "${pkgs.i3lock}/bin/i3lock",
 }:
 
 pkgs.writeShellApplication {

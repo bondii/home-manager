@@ -1,8 +1,8 @@
 {
   pkgs,
-  systemctl ? "/usr/bin/systemctl",
-  systemdRun ? "/usr/bin/systemd-run",
-  systemdInhibit ? "/usr/bin/systemd-inhibit",
+  systemctl ? "${pkgs.systemd}/bin/systemctl",
+  systemdRun ? "${pkgs.systemd}/bin/systemd-run",
+  systemdInhibit ? "${pkgs.systemd}/bin/systemd-inhibit",
   idleScreen ? import ./idleScreen.nix { inherit pkgs; },
 }:
 

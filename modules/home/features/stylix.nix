@@ -38,7 +38,7 @@ lib.mkMerge [
   (lib.mkIf cfg.stylix {
     stylix = {
       enable = true;
-      autoEnable = true;
+      autoEnable = cfg.gui;
       base16Scheme = currentTheme;
       polarity = "dark";
 
@@ -47,13 +47,15 @@ lib.mkMerge [
         terminal = 0.9;
         popups = 0.9;
       };
-      cursor = {
+      cursor = lib.mkIf cfg.gui {
         package = pkgs.lyra-cursors;
         name = "LyraB-cursors";
         size = 28;
       };
       targets = lib.mkMerge [
         {
+          nixvim.enable = cfg.nixvim;
+          starship.enable = true;
           gtk.enable = cfg.gui;
           qt.enable = cfg.gui;
           fontconfig.enable = cfg.fonts;

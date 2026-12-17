@@ -1,20 +1,15 @@
 {
-  description = "Pontus Home Manager configurations";
+  description = "ThinkPad NixOS and standalone SSH home";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    stylix.url = "github:nix-community/stylix/release-26.05";
+    stylix.url = "github:nix-community/stylix/release-26.11";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
-    nixgl.url = "github:nix-community/nixGL";
-    nixgl.inputs.nixpkgs.follows = "nixpkgs";
-
-    #nixvim.url = "github:nix-community/nixvim/nixos-26.05";
     nixvim.url = "github:nix-community/nixvim";
-    #nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
     # Pinned to the release whose Claude Code plugin hooks match this binary.
     worktrunk.url = "github:max-sixty/worktrunk/v0.81.0";
@@ -24,13 +19,22 @@
     inputs:
     let
       mkHome = import ./lib/mkHome.nix { inherit inputs; };
-      hostConfigs = import ./hosts/default.nix { inherit inputs mkHome; };
+      ssh = import ./hosts/ssh-minimal { inherit mkHome; };
+      thinkpad = inputs.nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs; };
+        modules = [
+          inputs.home-manager.nixosModules.home-manager
+          ./hosts/thinkpad
+        ];
+      };
       system = "x86_64-linux";
       pkgs = inputs.nixpkgs.legacyPackages.${system};
     in
     {
       lib.mkHome = mkHome;
-      homeConfigurations = hostConfigs;
+      homeConfigurations."pontus@ssh-minimal" = ssh;
+      nixosConfigurations.ProgrammeringsPontus = thinkpad;
       formatter.${system} = pkgs.nixfmt;
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
@@ -41,6 +45,13 @@
           python3
         ];
       };
-      checks.${system} = import ./tests/checks.nix { inherit pkgs hostConfigs mkHome; };
+      checks.${system} = import ./tests/checks.nix {
+        inherit
+          pkgs
+          ssh
+          thinkpad
+          mkHome
+          ;
+      };
     };
 }

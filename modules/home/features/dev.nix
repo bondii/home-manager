@@ -9,13 +9,10 @@ let
 
   postgresqlMajor = lib.versions.major pkgs.postgresql.version;
   homeDir = config.home.homeDirectory;
-  # pgAdmin 9.14's reverse-engineered SQL tests fail against PostgreSQL
-  # 17.12, which emits pg_attver attoptions. Drop when nixpkgs fixes it.
-  pgadminPackage = pkgs.pgadmin4-desktopmode.overridePythonAttrs { doCheck = false; };
   # Ensure pgAdmin sees ~/.pgadmin/config_local.py.
   pgadminWrapped = pkgs.symlinkJoin {
     name = "pgadmin4-wrapped";
-    paths = [ pgadminPackage ];
+    paths = [ pkgs.pgadmin4-desktopmode ];
     buildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram "$out/bin/pgadmin4" \
@@ -31,7 +28,20 @@ lib.mkIf cfg.dev {
       fd
       lsof
       netcat-openbsd
-      #gcc
+      gcc
+      gnumake
+      cmake
+      # GCC owns cc and c++. Keep clang and clang++ available by name.
+      (lib.setPrio 20 clang)
+      clang-tools
+      ccache
+      pkg-config
+      mise
+      mkcert
+      codex
+      claude-code
+      opencode
+      lua54Packages.luarocks
       nodejs
       lua-language-server
       rust-analyzer
@@ -75,6 +85,9 @@ lib.mkIf cfg.dev {
       (python314.withPackages (
         ps: with ps; [
           pypdf
+          pip
+          google-auth
+          keyring
           pytest
           alembic
         ]

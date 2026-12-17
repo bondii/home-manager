@@ -10,16 +10,11 @@ in
 {
   config = lib.mkMerge [
     {
-      nixpkgs.config.allowUnfree = true;
       xdg.enable = true;
-      systemd.user.systemctlPath = "/usr/bin/systemctl";
+      systemd.user.systemctlPath = "${pkgs.systemd}/bin/systemctl";
 
       home = {
-        sessionPath = [ "${config.home.homeDirectory}/.nix-profile/bin" ];
-        sessionVariables = {
-          XDG_DATA_DIRS = "${config.home.homeDirectory}/.nix-profile/share:/usr/local/share:/usr/share";
-        };
-
+        sessionPath = [ "${config.home.profileDirectory}/bin" ];
         packages = with pkgs; [
           nixfmt # Nix formatter
           statix
@@ -56,7 +51,7 @@ in
       home.activation.createNvimUndoDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         run ${pkgs.coreutils}/bin/mkdir -p "${config.xdg.cacheHome}/nvim/undo"
       '';
-      home.sessionVariables.SUDO_EDITOR = "${config.home.homeDirectory}/.nix-profile/bin/nvim";
+      home.sessionVariables.SUDO_EDITOR = "${config.home.profileDirectory}/bin/nvim";
     })
 
     (lib.mkIf cfg.fonts {

@@ -33,6 +33,7 @@ in
     localVariables.KEYTIMEOUT = "15";
 
     autosuggestion.enable = true;
+    historySubstringSearch.enable = true;
     syntaxHighlighting.enable = true;
 
     initContent = ''

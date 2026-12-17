@@ -56,7 +56,7 @@ def cancel():
 def caffeine_on():
     try:
         run(
-            os.environ.get("IDLE_SCREEN_SYSTEMCTL", "/usr/bin/systemctl"),
+            os.environ.get("IDLE_SCREEN_SYSTEMCTL", "systemctl"),
             "--user", "--quiet", "is-active", "caffeine",
         )
         return True

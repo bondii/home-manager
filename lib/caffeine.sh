@@ -47,7 +47,7 @@ notify() {
 
 on() {
   if ! is_on; then
-    "$CAFFEINE_SYSTEMD_RUN" --user --quiet --collect --unit="$unit" "$0" hold
+    "$CAFFEINE_SYSTEMD_RUN" --user --quiet --collect --unit="$unit" --property=PartOf=graphical-session.target "$0" hold
   fi
   notify "On: no locking, blanking or idle suspend"
 }

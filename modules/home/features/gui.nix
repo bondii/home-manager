@@ -8,17 +8,16 @@ let
   cfg = config.pontus.features;
   enableGui = cfg.gui;
 
-  wrappedImv = config.lib.nixGL.wrap pkgs.imv;
   forward =
     name: bin:
     pkgs.writeShellScriptBin name ''
       exec ${bin} "$@"
     '';
 
-  lockPixel = import ../../lib/lockPixel.nix { inherit pkgs; };
-  headset = import ../../lib/headset.nix { inherit pkgs; };
-  idleScreen = import ../../lib/idleScreen.nix { inherit pkgs; };
-  caffeine = import ../../lib/caffeine.nix { inherit pkgs idleScreen; };
+  lockPixel = import ../../../lib/lockPixel.nix { inherit pkgs; };
+  headset = import ../../../lib/headset.nix { inherit pkgs; };
+  idleScreen = import ../../../lib/idleScreen.nix { inherit pkgs; };
+  caffeine = import ../../../lib/caffeine.nix { inherit pkgs idleScreen; };
 
   emojiPicker = pkgs.writeShellScriptBin "emoji-picker" ''
     set -euo pipefail
@@ -91,17 +90,12 @@ in
   imports = [ ./gui/i3.nix ];
 
   config = lib.mkIf enableGui {
-    targets.genericLinux.nixGL = {
-      packages = pkgs.nixgl;
-      defaultWrapper = "mesa";
-    };
     home.packages =
       with pkgs;
       [
         (forward "kitty-gl" "${config.programs.kitty.package}/bin/kitty")
-        (forward "imv-gl" "${wrappedImv}/bin/imv")
+        (forward "imv-gl" "${pkgs.imv}/bin/imv")
         (forward "picom-gl" "${config.services.picom.package}/bin/picom")
-        pkgs.nixgl.nixGLMesa
 
         maim
         pavucontrol
@@ -117,7 +111,7 @@ in
 
         feh
         geeqie
-        wrappedImv
+        pkgs.imv
         zathura
         blueman
         networkmanagerapplet
@@ -146,7 +140,7 @@ in
 
     programs.kitty = {
       enable = true;
-      package = config.lib.nixGL.wrap pkgs.kitty;
+      package = pkgs.kitty;
       settings = {
         confirm_os_window_close = 0;
         enable_audio_bell = "no";
@@ -166,8 +160,8 @@ in
 
     programs.rofi = {
       enable = true;
-      terminal = "kitty";
-      extraConfig = {
+      settings = {
+        terminal = "kitty";
         modi = "drun,run,ssh";
         show-icons = true;
       };
@@ -180,7 +174,7 @@ in
 
       picom = {
         enable = true;
-        package = config.lib.nixGL.wrap pkgs.picom;
+        package = pkgs.picom;
         settings = {
           backend = "glx";
           vsync = true;
@@ -253,20 +247,6 @@ in
         };
       };
     };
-    systemd.user.services.xss-lock = {
-      Unit = {
-        After = [ "graphical-session.target" ];
-        PartOf = [ "graphical-session.target" ];
-      };
-      Service = {
-        ExecStartPre = "${idleScreen}/bin/idle-screen configure";
-        Environment = [
-          "DISPLAY=:0"
-          "XAUTHORITY=%h/.Xauthority"
-        ];
-        #Restart = "on-failure";
-      };
-    };
-
+    systemd.user.services.xss-lock.Service.ExecStartPre = "${idleScreen}/bin/idle-screen configure";
   };
 }

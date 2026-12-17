@@ -103,6 +103,12 @@ class NixGuardTests(unittest.TestCase):
             "path:./sub dir#x",
         )
 
+    def test_refuses_symlink_into_checkout_with_system_output(self):
+        link = self.plain / "linked"
+        link.symlink_to(self.repo / "sub dir", target_is_directory=True)
+        reference = f"path:{link}#nixosConfigurations.ProgrammeringsPontus"
+        self.assert_refused(self.run_guard("build", reference), reference)
+
     def test_refuses_override_input_into_work_tree(self):
         reference = f"path:{self.repo}"
         self.assert_refused(

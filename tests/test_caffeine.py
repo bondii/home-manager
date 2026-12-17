@@ -109,6 +109,7 @@ class CaffeineTest(unittest.TestCase):
     def test_on_starts_transient_unit_only_when_inactive(self):
         self.run_cli("on")
         self.assertTrue(any(call.startswith("systemd-run --user --quiet --collect --unit=caffeine ")
+                            and "--property=PartOf=graphical-session.target " in call
                             and call.endswith(" hold") for call in self.calls()))
         (self.state / "active").touch()
         (self.state / "calls").write_text("")

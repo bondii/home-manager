@@ -48,6 +48,8 @@ lib.mkIf cfg.laptop (
           After = [ "graphical-session.target" ];
         };
         Service = {
+          # Apply the initial docked layout as well as future hotplug events.
+          ExecStartPre = "-${autorandrHotplug}/bin/autorandr-hotplug";
           ExecStart = "${pkgs.xplugd}/bin/xplugd -n ${autorandrHotplug}/bin/autorandr-hotplug";
           Restart = "on-failure";
         };

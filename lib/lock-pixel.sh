@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 
-locker="${LOCK_PIXEL_LOCKER:-/usr/bin/i3lock}"
+locker="${LOCK_PIXEL_LOCKER:-i3lock}"
 tmpbg=""
 locker_pid=""
 prep_pid=""
