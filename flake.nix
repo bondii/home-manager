@@ -28,6 +28,14 @@
           ./hosts/thinkpad
         ];
       };
+      installer = import ./installer {
+        inherit
+          inputs
+          pkgs
+          system
+          thinkpad
+          ;
+      };
       system = "x86_64-linux";
       pkgs = inputs.nixpkgs.legacyPackages.${system};
     in
@@ -35,6 +43,14 @@
       lib.mkHome = mkHome;
       homeConfigurations."pontus@ssh-minimal" = ssh;
       nixosConfigurations.ProgrammeringsPontus = thinkpad;
+      packages.${system} = {
+        install-thinkpad = installer.cli;
+        thinkpad-installer = installer.iso;
+        installer-vm = import ./tests/installer/vm.nix {
+          inherit pkgs;
+          inherit (installer) iso;
+        };
+      };
       formatter.${system} = pkgs.nixfmt;
       devShells.${system}.default = pkgs.mkShell {
         packages = with pkgs; [
@@ -45,7 +61,10 @@
           python3
         ];
       };
-      checks.${system} = import ./tests/checks.nix {
+      checks.${system} = {
+        installer = installer.check;
+      }
+      // import ./tests/checks.nix {
         inherit
           pkgs
           ssh

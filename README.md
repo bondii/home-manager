@@ -9,6 +9,8 @@ The `nix-os` branch configures the AMD ThinkPad T16 Gen 4 on NixOS 26.11. The re
 
 ## Rollout
 
+The [guided offline installer](docs/guided-installer.md) is a private development image with a [disposable VM test matrix](tests/installer/vm/README.md). Build the Arch CLI with `nix build --no-link .#install-thinkpad`, the image with `nix build --no-link .#thinkpad-installer` and the harness with `nix build --no-link .#installer-vm`. Complete release verification before physical use.
+
 Start with the [installation runbook](docs/installation.md) and [boot recovery guide](docs/recovery.md). They cover the existing Windows and Arch installations, shared boot filesystems, the new encrypted volume and the first manual NixOS boot. The [migration inventory](docs/migration.md) maps the Arch packages and covers selective restoration. Use the [physical acceptance checklist](docs/acceptance.md) on the installed machine.
 
 System and home state versions are 26.11 and 25.05 respectively. The desktop uses native Mesa. The compatibility commands `kitty-gl`, `picom-gl` and `imv-gl` launch the corresponding native applications. NixOS owns PAM, GNOME Keyring and portals. Home Manager owns the SSH agent, xss-lock and the desktop session configuration. The X session imports the actual display and authentication environment.
@@ -35,7 +37,7 @@ nix flake check --no-update-lock-file
 The full checks also parse the generated i3 configuration and reject errors even if i3 exits successfully. CI evaluates the configurations and builds the lightweight checks. To run these locally in Bash or Zsh, use the following command.
 
 ```sh
-nix build --no-link --no-update-lock-file .#checks.x86_64-linux.{features,formatting,lint,activation,locking,helpers,editor,wake}
+nix build --no-link --no-update-lock-file .#checks.x86_64-linux.{features,formatting,lint,activation,locking,helpers,editor,wake,installer}
 ```
 
 The activation check runs isolated hook bodies with a fake dry-run function. The wake tests use temporary PCI and ACPI data. No check switches the system, invokes a real lock, or suspends the laptop. Use `nix develop` for formatting and lint tools.

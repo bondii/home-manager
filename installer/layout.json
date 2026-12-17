@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "disk": {"bytes": 1024209543168, "model": "MTFDKBA1T0TGD-2BK15ABLT", "guid": "ecffef20-ba71-45e3-a921-9f32da99f83d", "logical_sector": 512, "physical_sector": 512, "dmi_product": "21QN004DMX"},
+  "alignment_sectors": 2048,
+  "minimum_bytes": 161061273600,
+  "windows_original_end": 968118272,
+  "new_partition": {"type": "ca7d7ccb-63ed-4c53-861c-1742536059cc", "name": "nixos-crypt"},
+  "partitions": [
+    {"number":1,"start":2048,"bytes":272629760,"uuid":"2723cb61-bacc-4662-80be-0e64eafada37","type":"c12a7328-f81f-11d2-ba4b-00a0c93ec93b","name":"EFI system partition","flags":9223372036854775809,"signature":{"type":"vfat","uuid":"7CFD-4AB7"}},
+    {"number":2,"start":534528,"bytes":16777216,"uuid":"0d58870e-26b1-4aca-9df5-86c4e68fc4ed","type":"e3c9e316-0b5c-4db8-817d-f92df00215ae","name":"Microsoft reserved partition","flags":0,"signature":{"type":"","uuid":""}},
+    {"number":3,"start":567296,"bytes":495386099712,"uuid":"c24dee17-a600-448c-bf2b-de24ae64ec67","type":"ebd0a0a2-b9e5-4433-87c0-68b6b72699c7","name":"Basic data partition","flags":0,"signature":{"type":"BitLocker","uuid":null}},
+    {"number":4,"start":1996312576,"bytes":2097152000,"uuid":"94d34654-7e9f-49c0-b893-558c244f53f9","type":"bc13c2ff-59e6-4262-a352-b275fd6f7172","name":"XBOOT","flags":9223372036854775809,"signature":{"type":"vfat","uuid":"CD76-4209"}},
+    {"number":5,"start":972312576,"bytes":35433480192,"uuid":"52381766-59a8-45ce-9c49-9f1bd861faf9","type":"0657fd6d-a4ab-43c4-84e5-0933c84b4f4f","name":"","flags":0,"signature":{"type":"swap","uuid":"58414a97-e76f-44a9-b174-16ff88d86037"}},
+    {"number":6,"start":1041518592,"bytes":488854519808,"uuid":"81281df3-af6c-47d6-847d-6610246a80bf","type":"0fc63daf-8483-4772-8e79-3d69d8477de4","name":"","flags":0,"signature":{"type":"btrfs","uuid":"a4947f34-64e8-4411-abe3-1a8832098371"}}
+  ]
+}

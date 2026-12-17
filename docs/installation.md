@@ -1,5 +1,7 @@
 # Install NixOS on the ThinkPad T16 Gen 4
 
+For the private offline image use the [guided installer](guided-installer.md). The steps below are the independent manual route. Never mix their storage operations.
+
 This runbook is a separate, manually performed rollout of the `nix-os` branch. Repository tests do not perform these steps. Read [migration.md](migration.md), [recovery.md](recovery.md) and [acceptance.md](acceptance.md) before starting. Keep the installer and an independent backup available throughout the migration.
 
 The machine is `ProgrammeringsPontus`, ThinkPad T16 Gen 4 model `21QN004DMX`, with an approximately 1 TiB NVMe disk. Secure Boot stays disabled. The intended result has Windows, Arch and NixOS independently bootable.

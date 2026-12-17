@@ -1,5 +1,7 @@
 # Recover the ThinkPad boot menu and NixOS
 
+For an interrupted guided run, start with the [stage evidence and resume rules](../installer/README.md). Verify the separately retained digest and the complete backup set as described in [guided installation](guided-installer.md). Its archives use relative file names. Do not apply a pre-shrink GPT to a resized or installed disk. The manual unlock steps below are for deliberate recovery only, outside an installer run.
+
 Keep the NixOS 26.11 installer, the external backup from [installation.md](installation.md), the LUKS passphrase and the Windows BitLocker recovery key accessible. This runbook describes manual rollout actions. Repository builds do not execute them. Preserve the existing Windows and Arch installations during recovery.
 
 ## Select another system or restore Arch selection
